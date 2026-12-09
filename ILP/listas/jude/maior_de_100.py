@@ -3,9 +3,9 @@
 maior = 0
 
 for i in range(1, 101):
-    valor = int(input())
-    if valor > maior:
-        maior = valor
+    x = int(input())
+    if x > maior:
+        maior = x
         posicao = i
 
 print(maior)

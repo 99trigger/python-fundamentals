@@ -411,3 +411,193 @@ matriz = [
 for i in range(1,len(matriz)-1):
     for k in range(1,len(matriz[i])-1):
         print(i,k,matriz[i][k])
+
+# DRIVE MATRIZ
+#prep 8 e 9
+matriz = [
+    [1, 0, 1],
+    [1, 1, 1],
+    [0, 1, 0],
+    [1, 1, 1],
+    [0, 0, 1]
+]
+
+list_soma =[]
+for i in range(len(matriz)):
+    soma = 0
+    for k in range(len(matriz[i])):
+        if matriz[i][k]==1:
+            soma+=1
+    list_soma.append(soma)
+    
+
+maior = list_soma[0]
+for i in list_soma:
+    if i > maior:
+        maior = i
+
+print(maior)
+
+#msm matriz
+
+matriz = [
+    [1, 0, 1],
+    [1, 1, 1],
+    [0, 1, 0],
+    [1, 1, 1],
+    [0, 0, 1]
+]
+
+list_soma =[]
+for i in range(len(matriz)):
+    soma = 0
+    for k in range(len(matriz[i])):
+        if matriz[i][k]==1:
+            soma+=1
+    list_soma.append(soma)
+    
+
+maior = list_soma[0]
+
+for i in list_soma:
+    if i > maior:
+        maior = i
+
+for i in range(len(list_soma)):
+    if list_soma[i] == maior:
+        print(i+1)
+
+######## msm m
+lista = []
+
+for i in range(len(matriz[0])): #representaçao cpluna
+    soma = 0
+    for k in range(len(matriz)): #rep linhas
+        soma += matriz[k][i]
+
+    lista.append(soma)
+
+print(lista)
+########
+
+""" 
+Questão 8 — Bolão de futebol
+Um jogador resolveu participar de um bolão de futebol. Para cada partida, ele pode marcar até três possibilidades de resultado:
+- Coluna 1 — Vitória do time da casa.
+- Coluna 2 — Empate.
+- Coluna 3 — Vitória do time visitante.
+O jogador pode marcar uma, duas ou até três possibilidades por partida.
+
+Sua tarefa é desenvolver um programa que determine qual partida recebeu a maior quantidade de marcações. Caso haja empate, todas as partidas empatadas deverão ser informadas.
+Entrada
+A primeira linha contém um inteiro N, representando a quantidade de partidas.
+
+As próximas N linhas contêm três inteiros, em que:
+- 1 representa uma opção marcada.
+- 0 representa uma opção não marcada.
+Saída
+Imprima o número de cada partida que recebeu a maior quantidade de marcações, em ordem crescente, uma por linha. As partidas são numeradas a partir de 1.
+Exemplo de entrada
+5
+1 0 1
+1 1 1
+0 1 0
+1 1 1
+0 0 1
+
+Exemplo de saída
+2
+4
+
+
+
+
+Questão 9 — A preferência do apostador
+Após analisar as apostas realizadas, o organizador do bolão deseja descobrir qual possibilidade de resultado foi mais escolhida pelo jogador, considerando todas as partidas.
+
+Sua tarefa é desenvolver um programa que determine qual coluna recebeu a maior quantidade de marcações.
+Entrada
+A primeira linha contém um inteiro N, representando a quantidade de partidas.
+
+As próximas N linhas contêm três inteiros, seguindo as mesmas regras da questão anterior.
+Saída
+Imprima o número da coluna que recebeu a maior quantidade de marcações.
+
+Para esta adaptação, considere que existe uma única coluna vencedora, pois o professor não especificou como tratar empates na questão 9.
+Exemplo de entrada
+5
+1 0 1
+1 1 1
+0 1 0
+1 1 1
+0 0 1
+
+Exemplo de saída
+3
+
+
+Explicação
+Partid	Casa	Empate	Visitante	
+
+ 1		1         0	        1	     
+ 2		1	      1         1        
+ 3		0	      1         0        
+ 4		1	      1         1        
+ 5		0	      0         1      	 
+
+Total:  3         3         4
+ 
+
+"""
+#8
+n = int(input())
+
+matriz = []
+
+for i in range(n):
+    a = list(map(int, input().split()))
+    matriz.append(a)
+
+list_soma = []
+
+for i in range(len(matriz)):
+    soma = 0
+    for k in range(len(matriz[i])):
+        soma += matriz[i][k]
+    list_soma.append(soma)
+
+maior = list_soma[0]
+
+for i in list_soma:
+    if i > maior:
+        maior = i
+
+for i in range(len(list_soma)):
+    if list_soma[i] == maior:
+        print(i + 1)
+
+#9
+n = int(input())
+
+matriz = []
+
+for i in range(n):
+    a = list(map(int, input().split()))
+    matriz.append(a)
+
+lista = []
+
+for i in range(len(matriz[0])):
+    soma = 0
+    for k in range(len(matriz)):
+        soma += matriz[k][i]
+    lista.append(soma)
+
+posicao = 0
+
+for i in range(1, len(lista)):
+    if lista[i] > lista[posicao]:
+        posicao = i
+
+print(posicao + 1)
+

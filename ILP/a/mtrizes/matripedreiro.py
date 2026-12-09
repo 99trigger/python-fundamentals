@@ -1,23 +1,17 @@
-matriz = [
-    [1, 0, 1],
-    [1, 1, 1],
-    [0, 1, 0],
-    [1, 1, 1],
-    [0, 0, 1]
-]
+x,y = map(int,input().split())
 
-list_soma =[]
-for i in range(len(matriz)):
+matriz = []
+
+for i in range(x):
+    p = list(map(int,input().split()))
+    matriz.append(p)
+
+for i in range(len(matriz[0])):
     soma = 0
-    for k in range(len(matriz[i])):
-        if matriz[i][k]==1:
-            soma+=1
-    list_soma.append(soma)
-    
+    for k in range(len(matriz)):
+        soma += matriz[k][i]
 
-maior = list_soma[0]
-for i in list_soma:
-    if i > maior:
-        maior = i
-
-print(maior)
+    if soma <= 700*x:
+        print("Tudo certo")
+    else:
+        print(f"A coluna está {soma - 700*x} páginas acima do peso")
