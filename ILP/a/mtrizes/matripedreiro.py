@@ -1,17 +1,11 @@
-x,y = map(int,input().split())
-
-matriz = []
-
-for i in range(x):
-    p = list(map(int,input().split()))
-    matriz.append(p)
+matriz = [
+    [10, 20, 30, 40],
+    [50, 60, 70, 80],
+    [90, 15, 25, 35]
+]
 
 for i in range(len(matriz[0])):
-    soma = 0
-    for k in range(len(matriz)):
-        soma += matriz[k][i]
+    for k in  range(len(matriz)):
+        pass
 
-    if soma <= 700*x:
-        print("Tudo certo")
-    else:
-        print(f"A coluna está {soma - 700*x} páginas acima do peso")
+print(matriz[0])
