@@ -1,4 +1,4 @@
-# ILP (MATA37) — UFBA
+# ILP 
 
 Aqui guardo minhas anotações e os exercícios que fiz em Python durante a disciplina de Introdução à Lógica de Programação.
 
